@@ -6,9 +6,13 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 
+MODEL_NAME = "gemini-3.5-flash-lite"
+
 st.set_page_config(page_title="CareerMate AI", page_icon="💼", layout="wide")
 st.title("💼 CareerMate AI")
-st.write("Your AI-powered job search and career preparation assistant (Educational Prototype).")
+st.write(
+    f"Your AI-powered job search and career preparation assistant (Educational Prototype • Model: `{MODEL_NAME}`)."
+)
 
 # Read the key from Streamlit Secrets (cloud) or environment (local).
 try:
@@ -17,7 +21,9 @@ except Exception:
     api_key = os.getenv("GOOGLE_API_KEY")
 
 if not api_key:
-    st.error("Gemini API key is not configured. Set GOOGLE_API_KEY in .streamlit/secrets.toml or environment variables.")
+    st.error(
+        "Gemini API key is not configured. Set GOOGLE_API_KEY in .streamlit/secrets.toml or environment variables."
+    )
     st.stop()
 
 
@@ -70,7 +76,7 @@ st.sidebar.caption(f"Showing {len(filtered_jobs_df)} of {len(base_jobs_df)} samp
 
 def build_agent(key: str, active_jobs_df: pd.DataFrame):
     llm = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model=MODEL_NAME,
         google_api_key=key,
         temperature=0,
     )
